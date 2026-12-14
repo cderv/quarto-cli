@@ -12,6 +12,16 @@
 **Size:** S (8 files before triage: 2 modified, 3 created, 3 direct `Deno.test` callers; Task 4 may add opt-outs in a few more).
 **Ships on:** Deno; the existing test suite must stay green on Linux, macOS and Windows.
 
+## Preparation notes (2026-12-14, `main` adcd282)
+
+Not yet a "Ready to launch" section (`PREPARE-A-PLAN.md`); facts already verified:
+
+- Every Context fact holds on `main`: `unitTest` keeps no timer id (`tests/test.ts:281-316`), the three `sanitize?.` reads have no default (`:542-544`), `LogFileHandler` (`src/core/log.ts:207`) overrides `flush`, `format`, `log` and not `destroy`; `@std/log@0.224.0` `FileHandler.setup()` and `destroy()` are as quoted (read from jsr).
+- Under Deno 2.9.8 on Linux, a `Deno.test` with no sanitizer option passes with a leaked `setInterval`, and the same test with the three sanitizers on fails with a trace under `--trace-leaks`: the Windows measurement of the Context holds on Linux too.
+- Task 1's code block compiles against `main`: `exec(cmd, { args, cwd, env })` returns `{ code, stdout: Uint8Array, stderr }` (`src/deno_ral/process.ts`), `stripAnsi` is exported by `src/tools/github.ts`, `fromFileUrl` by `src/deno_ral/path.ts`; `tests/test-conf.json` exists and the child arguments match `tests/unit/harness-failure-reporting.test.ts`.
+- Baseline on `main`: `tests` 776 / 173 (the Context says 176; the three-OS bundle gate of #15509 lowered it).
+- Still to fold before launch: the two `OPEN-DECISIONS.md` PR HL rows (rule D's row edit; leaks without a trace).
+
 ## Spec
 
 ### Context

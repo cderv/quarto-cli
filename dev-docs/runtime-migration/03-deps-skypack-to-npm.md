@@ -13,6 +13,15 @@ The specifiers and the one shape difference are verified below; the work is edit
 **Size:** M (import map, `deno.lock`, 1 new test file, 1 workflow line; 14 consumer files are re-verified but not edited).
 **Ships on:** Deno; the existing test suite must stay green.
 
+## Preparation notes (2026-12-14, `main` adcd282)
+
+Not yet a "Ready to launch" section (`PREPARE-A-PLAN.md`); facts already verified so the preparatory session does not redo them:
+
+- The twelve `npm:` specifiers of "Interfaces", imported exactly as the consumers do, pass `deno check` and run under Deno 2.9.8 (TypeScript 6.0.3), including `loadAll` from `yaml` for `src/core/bibliography.ts:16` (the `OPEN-DECISIONS.md` PR 03 row); the Context's "Deno 2.7.14" is superseded.
+- `src/import_map.json` line numbers in this plan are all one too low on `main` (`yaml` is `:33`, `dayjs/` `:43`, `acorn/acorn` `:48`, `scss-parser` `:58`); `deno.lock` holds 55 `cdn.skypack.dev` entries that stay (the update only adds).
+- `.github/workflows/test-bundle.yml` has the step "Run the bundle from an empty DENO_DIR" and the two anchor lines Task 6 Step 2 inserts after; `tools/check-bundle-externals.ts` takes the bundle path as Task 6 Step 1 writes it; `version.txt` exists; every test file and fixture this plan names exists.
+- Still to fold or fix before launch: the 13 `update-lock.sh` mentions (`QUARTO_UPDATE_DENO_LOCK=1 ./configure.sh`), `--allow-import` on the two `deno check` commands, Task 7 and the README entries of "Files" and the review checklist (cancelled: no status edit on a PR branch), the PR 03 row (`loadAll` in the shape table, the test and Task 2's `deno check` list; `--allow-import`).
+
 ## Spec
 
 ### Context

@@ -14,6 +14,15 @@ Deletions from a complete inventory.
 **Ships on:** whatever runtime `main` is on when it lands (Deno before PR 33, Node after).
 Gates: `tests/unit/latexmk/`, `tests/smoke/render/render-pdf.test.ts`, `test-bundle.yml`.
 
+## Preparation notes (2026-12-14, `main` adcd282)
+
+Not yet a "Ready to launch" section (`PREPARE-A-PLAN.md`); facts already verified:
+
+- Every line number in the Context table and in "Files" is exact on `main` (`bld.ts:15-17,111-113`, `config.ts:21,109,114`, `test-ff-matrix.yml:69,84`, `test-smokes-parallel.yml:34`, `quarto-latexmk.ts:128,130`).
+- The inventory `rg` also hits `dev-docs/checklist-make-a-new-quarto-release.md:25` (the required check "Test quarto-latexmk" in the release checklist); the table row below is added for it.
+- In `package/src/util/deno.ts`, `bundle()` uses `execProcess` and `Configuration` only; `info` (line 8) is used by `install` and `updateDenoPath` alone, so it goes with `isWindows`.
+- Still to fold before launch: the `OPEN-DECISIONS.md` PR 39 row (ratchet baseline: `src` −1/−1, `package/src` −13, regenerate and commit `tools/runtime-boundary-baseline.json` after Task 1), and Task 1 Step 4's `git add -A` replaced by the listed paths.
+
 ## Spec
 
 ### Context
@@ -33,6 +42,7 @@ How the standalone build works today, and everything that refers to it (`rg -n -
 | `src/command/render/latexmk/quarto-latexmk-metadata.ts` | `kExeVersion`, `kExeName = "tinitex"`, `kExeDescription`; imported only by the entry and the compile script | delete |
 | `.github/workflows/test-quarto-latexmk.yml` | builds `tinitex` on three OSes and uploads it as an artifact | delete |
 | `.github/workflows/test-ff-matrix.yml:69,84`, `.github/workflows/test-smokes-parallel.yml:34` | `paths-ignore` entries naming that workflow | delete the lines |
+| `dev-docs/checklist-make-a-new-quarto-release.md:25` | lists "Test quarto-latexmk" among the checks to read on the source commit of a release | delete the item from that list |
 
 No installer, release asset, `src/` code path or documentation page ships or spawns `tinitex` (`prepare-dist.ts` never calls `compile`).
 `news/changelog-1.3.md` mentions it as history and is not edited.
